@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<body>
+
+<!--Navbar-->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!--Main Container-->
+<div class="container">
+    <!--Title-->
+    <div class="container text-center m-3">
+        <h3>Add a new Contact</h3>
+    </div>
+
+    <!--Add Contact Form-->
+    <div class="container m3">
+        <form action="/addContact" modelAttribute="contactForm" method="post">
+            <div class="mb-3">
+                <label for="name" class="form-label">name</label>
+                <input type="text" class="form-control"
+                       id="name" name="name" required="required">
+            </div>
+            <div class="mb-3">
+                <label for="phoneNumber" class="form-label">Phone Number</label>
+                <input type="text" class="form-control" id="phoneNumber" name="phoneNumber" >
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" >
+            </div>
+            <div class="text-center">
+                <button type="submit" class="btn btn-warning btn-sm me-3">Add Contact</button>
+                <a href="/" class="btn btn-danger btn-sm">Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!--Footer-->
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

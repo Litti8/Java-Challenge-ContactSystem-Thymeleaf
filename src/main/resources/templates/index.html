@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<body>
+
+<!--Navbar-->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!--Main Container-->
+<div class="container">
+    <!--Title-->
+    <div class="container text-center m-3">
+        <h3>Contact System</h3>
+    </div>
+
+    <!--Contact List-->
+    <div class="container m-3">
+        <table class="table table-striped table-hover table-bordered align-middle">
+            <thead class="table-dark text-center">
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Name</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Email</th>
+                <th scope="col"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="contact : ${contacts}" class="text-center">
+                <th th:text="${contact.contactId}" scope="row"></th>
+                <td th:text="${contact.name}"></td>
+                <td th:text="${contact.phoneNumber}"></td>
+                <td th:text="${contact.email}"></td>
+                <td class="text-center">
+                    <div class="container mb-2">
+                        <a th:href="@{'/editContact/' + ${contact.contactId}}"
+                           class="btn btn-warning btn-sm me-3">Edit</a>
+                        <a th:href="@{'/deleteContact/' + ${contact.contactId}}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure you want to delete this contact?');">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div><!--End Contact List-->
+
+</div>
+<!--End of the main container-->
+
+<!--Footer-->
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
